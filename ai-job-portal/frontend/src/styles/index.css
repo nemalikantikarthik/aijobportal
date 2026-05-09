@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-surface: #0f0f1a;
+    --bg-card:    #1a1a2e;
+    --bg-card2:   #1e1e35;
+    --border:     #2a2a4a;
+    --primary:    #6366f1;
+    --primary-d:  #4f46e5;
+    --success:    #10b981;
+    --warning:    #f59e0b;
+    --error:      #ef4444;
+    --text:       #e2e8f0;
+    --text-muted: #94a3b8;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-surface);
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background-color: var(--bg-surface);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-6;
+  }
+
+  .btn-primary {
+    @apply bg-indigo-600 hover:bg-indigo-700 text-white font-medium
+           px-5 py-2.5 rounded-xl transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2
+           focus:ring-offset-[var(--bg-surface)] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-[var(--bg-card2)] hover:bg-[var(--border)] text-[var(--text)]
+           border border-[var(--border)] font-medium
+           px-5 py-2.5 rounded-xl transition-all duration-200;
+  }
+
+  .input-field {
+    @apply w-full bg-[var(--bg-card2)] border border-[var(--border)] rounded-xl
+           px-4 py-2.5 text-[var(--text)] placeholder-[var(--text-muted)]
+           focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent
+           transition-all duration-200;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-success { @apply badge bg-emerald-900/40 text-emerald-400; }
+  .badge-warning { @apply badge bg-amber-900/40 text-amber-400; }
+  .badge-error   { @apply badge bg-red-900/40 text-red-400; }
+  .badge-info    { @apply badge bg-indigo-900/40 text-indigo-400; }
+  .badge-muted   { @apply badge bg-slate-800 text-slate-400; }
+
+  .stat-card {
+    @apply card flex items-center gap-4;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-xl text-[var(--text-muted)]
+           hover:text-[var(--text)] hover:bg-[var(--bg-card2)]
+           transition-all duration-200 font-medium;
+  }
+  .nav-link.active {
+    @apply text-[var(--text)] bg-[var(--bg-card2)] text-indigo-400;
+  }
+
+  .score-ring {
+    @apply relative inline-flex items-center justify-center;
+  }
+
+  .table-row {
+    @apply border-b border-[var(--border)] hover:bg-[var(--bg-card2)] transition-colors;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-surface); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3a3a5a; }
+
+/* Animations */
+.animate-fade-in  { animation: fadeIn 0.4s ease-out; }
+.animate-slide-up { animation: slideUp 0.4s ease-out; }
+
+@keyframes fadeIn  { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: translateY(0) } }

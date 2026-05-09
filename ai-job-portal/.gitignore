@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.venv/
+venv/
+env/
+.env
+!.env.example
+*.log
+*.pot
+*.pyc
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+test.db
+
+# Node / Frontend
+node_modules/
+.npm
+frontend/dist/
+frontend/.env
+!frontend/.env.example
+frontend/.vite/
+
+# Docker
+*.override.yml
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Uploads (local dev only)
+backend/uploads/
+
+# Alembic
+backend/migrations/versions/*.pyc
